@@ -1,17 +1,1181 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FieldSync</title><style>
-:root{--ink:#172b3a;--muted:#667786;--accent:#087f72;--border:#e1e8e9;--surface:#fff}*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:var(--ink);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{position:sticky;top:0;z-index:5;background:#102f36;color:white;padding:16px max(24px,calc((100vw - 1240px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;box-shadow:0 4px 16px #102f3618}.brand{display:flex;align-items:center;gap:12px}.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#39c9a6;color:#103b36;font-size:22px;font-weight:800}header h1{font-size:22px;letter-spacing:-.7px;margin:0}header small{color:#a9c9c9}header select{background:#21434a;color:white;border-color:#426068;max-width:100%}main{max-width:1288px;margin:auto;padding:32px 24px 60px}h2{font-size:26px;letter-spacing:-.8px;margin:0 0 8px}h3{font-size:17px;margin:0 0 12px}small{color:var(--muted)}p{margin:10px 0;line-height:1.6}button,select,input,textarea{font:inherit;padding:11px 14px;border:1px solid #ccd8dc;border-radius:9px;background:white;color:var(--ink)}button{background:var(--accent);color:white;border:1px solid transparent;cursor:pointer;font-weight:650;transition:background .15s,transform .15s}button:hover{background:#06685e}button:active{transform:translateY(1px)}button.secondary{background:#e9f3f1;color:#17685f}button.secondary:hover{background:#d8eae6}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #53bca9;outline-offset:2px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 20px;padding:6px;background:#e8eef0;border-radius:12px;width:fit-content}nav button{padding:10px 18px}nav button.secondary{background:transparent;color:#506573}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:12px;box-shadow:0 3px 10px #193b4510}.grid .card{margin:0;border-top:3px solid #32aa96}.grid .card:nth-child(2){border-top-color:#e5a64e}.metric{font-size:clamp(20px,2.4vw,32px);font-weight:750;letter-spacing:-1px;margin-top:8px;overflow-wrap:anywhere}.tag{background:#e5f3ef;color:#17685f;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:700;white-space:nowrap}.line{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}label{display:block;margin:16px 0;font-weight:600}label input,label textarea{display:block;margin-top:6px;font-weight:400}textarea,input:not([type=date]){width:100%}textarea{min-height:85px;resize:vertical}#search{margin-bottom:16px;background:white;padding:14px 16px}#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#list .card{margin:0;display:flex;flex-direction:column;gap:5px}#list .card>.line:last-child{margin-top:auto;padding-top:12px;border-top:1px solid var(--border)}#list .card>.line:first-child b{font-size:16px}.bar{background:linear-gradient(90deg,#087f72,#50bda8);height:9px;border-radius:6px;margin:5px 0 12px}dialog{border:1px solid var(--border);border-radius:20px;width:min(94%,680px);max-height:90vh;overflow:auto;padding:26px;color:var(--ink);box-shadow:0 24px 90px #0004}dialog::backdrop{background:#102f3690;backdrop-filter:blur(3px)}.warn{color:#9a5315;background:#fff5e7;padding:8px 12px;border-radius:8px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--accent);font-weight:750;margin-bottom:6px}.sectionhead{margin-bottom:14px}.sectionhead h3{margin:0}.sectionhead small{display:block;margin-top:3px}@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){header{padding:12px 16px;flex-wrap:wrap}header select{width:100%}main{padding:22px 14px 40px}#list{grid-template-columns:1fr}.grid{gap:10px}.card{padding:15px}nav{width:100%;gap:4px}nav button{flex:1;padding:10px 7px;font-size:12px}h2{font-size:23px}dialog{padding:18px}button{min-height:44px}} 
 
-/* FieldSync visual refinement */
-:root{--ink:#172b38;--muted:#526875;--accent:#087f72;--border:#dce6e8;--surface:#fff;--shadow:0 8px 28px #183b4510}
-body{background:radial-gradient(ellipse at 90% 0%,#d8efea 0,transparent 36%),#f3f6f8;font-size:14px;-webkit-font-smoothing:antialiased}header{background:linear-gradient(115deg,#102e38,#164b4c);padding-top:19px;padding-bottom:19px;box-shadow:0 8px 30px #102f3628}header .logo{background:linear-gradient(145deg,#b5f5dc,#42c8a8);box-shadow:0 0 0 5px #ffffff12;border-radius:14px}header h1{letter-spacing:-1px}header select{border-radius:12px;padding:12px 16px;cursor:pointer}main{padding-top:28px}#summary{position:relative;padding:28px;border:1px solid #dce8e8;border-radius:24px;background:linear-gradient(125deg,#fff 55%,#e6f5ef);box-shadow:var(--shadow)}#summary h2{font-size:clamp(25px,3vw,36px);font-weight:780;letter-spacing:-1.4px}#summary .eyebrow{display:inline-block;background:#e4f3ed;padding:6px 10px;border-radius:20px}#summary .grid{gap:14px} .grid .card{position:relative;overflow:hidden;border:1px solid var(--border);border-top:3px solid #159b87;padding:19px;min-height:130px}.grid .card:before{content:'↗';display:grid;place-items:center;width:30px;height:30px;background:#e5f4ef;color:#087f72;border-radius:9px;margin-bottom:12px;font-size:17px;font-weight:700}.grid .card:nth-child(2):before{content:'!';background:#fff0d9;color:#92500e}.grid .card:nth-child(3):before{content:'₹'}.grid .card:nth-child(4):before{content:'✓'}.grid .card small{display:block;font-weight:600}.metric{font-variant-numeric:tabular-nums;line-height:1.2}nav{background:#fff;border:1px solid var(--border);box-shadow:var(--shadow);padding:7px;border-radius:15px;margin:24px 0}nav button{border-radius:10px}nav button:not(.secondary){box-shadow:0 4px 10px #087f7230}button{border-radius:10px;transition:background .18s,transform .18s,box-shadow .18s}button:hover{box-shadow:0 5px 12px #087f7226;transform:translateY(-1px)}button:active{transform:translateY(1px)}.sectionhead h3{font-size:22px;letter-spacing:-.5px}.sectionhead small{font-size:13px}#search{border-radius:13px;border:1px solid #d4e1e4;box-shadow:0 3px 10px #183b4508;padding:15px 18px}#search::placeholder{color:#70838d}#list{gap:16px}#list .card{border-radius:18px;padding:22px;transition:box-shadow .2s,border-color .2s,transform .2s;position:relative}#list .card:hover{border-color:#8fc7bc;box-shadow:0 12px 28px #173b4515;transform:translateY(-2px)}#list .card>.line:first-child b{font-size:17px;letter-spacing:-.3px}#list .card>.line:last-child span{font-weight:650;font-variant-numeric:tabular-nums} .tag{border-radius:30px;border:1px solid #c7e7dc;padding:6px 11px}#list .card p{min-height:40px}dialog{border-radius:24px;padding:30px;box-shadow:0 30px 100px #102f3655}dialog[open]{animation:appear .2s ease-out}dialog h3{margin-top:22px;border-bottom:1px solid var(--border);padding-bottom:10px}dialog .bar{height:12px;background:linear-gradient(90deg,#087f72,#64cbb1);box-shadow:0 2px 5px #087f7220}dialog label{padding:12px;background:#f5f8f9;border:1px solid #e4ecee;border-radius:12px}input,textarea,select{transition:border-color .2s,box-shadow .2s}input:focus,textarea:focus{border-color:#159b87;box-shadow:0 0 0 3px #159b8715}details{background:#f3f7f7;padding:12px;border-radius:10px}summary{cursor:pointer;font-weight:650}.warn{border-left:3px solid #d69a42}::selection{background:#b7e9db;color:#123b36}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@media(max-width:850px){#summary{padding:20px}}@media(max-width:600px){#summary{padding:15px;border-radius:17px}#summary .grid{gap:9px}.grid .card{padding:12px;min-height:112px}.grid .card small{font-size:12px}.metric{font-size:21px}#list .card{padding:17px}#list .card p{min-height:0}nav{position:sticky;top:125px;z-index:4}dialog{padding:18px}header select{padding:9px 12px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}} 
-.comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.comparison>div{background:#edf6f3;border:1px solid #d4e8e1;border-radius:14px;padding:14px;color:#365b57}.comparison b{display:block;font-size:clamp(15px,2vw,23px);overflow-wrap:anywhere;color:#123b36;margin-top:6px}@media(max-width:600px){.comparison{gap:6px}.comparison>div{padding:8px;font-size:12px}} </style></head><body><header><div class="brand"><div class="logo" aria-hidden="true">F</div><div><h1>FieldSync</h1><small>Retail field operations</small></div></div><select id="role" aria-label="Select workspace" onchange="load()"></select></header><main><div id="summary"></div><nav id="nav"></nav><div id="content"></div></main><dialog id="modal"></dialog><script>
-let data,tab='today';const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money=n=>'₹'+Number(n).toLocaleString('en-IN'),today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-async function load(){try{let b=$('role').value||'manager';data=await (await fetch('/api?bdm='+encodeURIComponent(b))).json();if(!$('role').options.length){$('role').innerHTML='<option value="manager">Management overview</option>'+data.bdms.map(r=>`<option value="${esc(r.code)}">${esc(r.name)} · ${esc(r.territory)}</option>`).join('');$('role').value=data.bdms[0].code;return load()}render()}catch(e){$('content').textContent='Unable to load workspace. Check server and retry.'}}
-function render(){let manager=$('role').value==='manager',o=data.outlets,v=data.visits; $('summary').innerHTML=`<div class="eyebrow">Field operations / Workspace</div><h2>${manager?'Management overview':'Your territory'}</h2><p><small>Historical snapshot through ${esc(data.reference)} · Billing ${esc(data.months.at(-1))}. New visits are stored separately.</small></p><div class="grid">${[['Outlets',o.length],['No billing in last 2 months',o.filter(x=>x.inactive).length],['Latest monthly billing',money(o.reduce((a,x)=>a+x.current,0))],['New completed visits',v.filter(x=>x.end).length]].map(([k,n])=>`<div class="card"><small>${k}</small><div class="metric">${n}</div></div>`).join('')}</div>`;if(manager&&['today','plan'].includes(tab)||!manager&&tab==='coverage')tab=manager?'outlets':'today';$('nav').innerHTML=(manager?['outlets','visits','coverage']:['today','outlets','plan','visits']).map(t=>`<button class="${tab===t?'':'secondary'}" onclick="tab='${t}';render()">${({today:'Today',outlets:'Priority outlets',plan:'Beat plan',visits:'Visit records',coverage:'Territory coverage'})[t]}</button>`).join('');if(manager&&tab==='plan'||!manager&&tab==='coverage')tab='outlets';if(tab==='today'){renderToday()}else if(tab==='outlets'){$('content').innerHTML='<div class="sectionhead"><h3>Priority outlets</h3><small>Review recommended visits and plan your next action.</small></div><input aria-label="Search outlets" id="search" placeholder="Search outlet, code or town" oninput="list()"><div id="list"></div>';list()}else if(tab==='plan'){$('content').innerHTML='<h3>Scheduled visits</h3>'+ (data.plans.map(p=>{let x=o.find(x=>x.code===p.outlet);return `<div class="card line"><span>${esc(p.day)} · ${esc(x?.name||p.outlet)}</span><button onclick="detail('${p.outlet}')">Open outlet</button></div>`}).join('')||'<p>No visits planned. Add outlets from the priority list.</p>')}else if(tab==='coverage'){ $('content').innerHTML=data.bdms.map(b=>{let a=o.filter(x=>x.territory===b.normalized);return `<div class="card"><b>${esc(b.territory)}</b><p>${a.length} outlets · ${a.filter(x=>x.inactive).length} inactive by billing · ${v.filter(x=>x.bdm===b.code&&x.end).length} new completed visits</p></div>`}).join('')}else{$('content').innerHTML='<h3>New visit records</h3><p>Historical logs are not verified. GPS does not establish outlet identity or conversation quality.</p>'+(v.map(x=>`<div class="card"><b>${esc(o.find(y=>y.code===x.outlet)?.name||x.outlet)}</b><p>${esc(x.bdm)} · ${esc(x.start)} · ${x.end?'Completed':'Open'}</p><p class="warn">${esc(x.evidence)} ${x.distance==null?'':Math.round(x.distance)+' m'}</p>${x.end?`<p>Collection reported: ${money(x.collection)} · Order units: ${x.units}</p><p>${esc(x.followup)}</p><details><summary>Conversation notes</summary>${JSON.parse(x.answers).map(a=>`<p>${esc(a)}</p>`).join('')}</details>`:manager?'':`<button onclick="detail('${x.outlet}')">Finish visit</button>`}</div>`).join('')||'<p>No new visits yet.</p>')}}
-function list(){let q=$('search').value.toLowerCase();$('list').innerHTML=data.outlets.filter(x=>[x.name,x.code,x.town].join(' ').toLowerCase().includes(q)).map(x=>`<div class="card"><div class="line"><b>${esc(x.name)} · ${esc(x.code)}</b><span class="tag">Priority ${x.score}/100</span></div><p><small>${esc(x.type)} · ${esc(x.town)} · ${esc(x.reason)}</small></p><div class="line"><span>${money(x.current)} latest billing</span><button onclick="detail('${x.code}')">View outlet</button></div></div>`).join('')}
-async function post(x){let r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...x,bdm:$('role').value})});let j=await r.json();if(!r.ok){alert(j.error);return false}await load();return true}
-function detail(code){let x=data.outlets.find(y=>y.code===code),v=data.visits.find(y=>y.outlet===code&&!y.end),manager=$('role').value==='manager';$('modal').innerHTML=`<div class="line"><h2>${esc(x.name)}</h2><button class="secondary" onclick="modal.close()">Close</button></div><p>${esc(x.code)} · ${esc(x.type)} · ${esc(x.town)}<br>Owner: ${esc(x.owner)} · Credit: ${esc(x.credit||'Unknown')}<br>Master status: ${esc(x.status||'Unknown')} · Last recorded visit: ${esc(x.last||'None')}</p><h3>Billing comparison</h3><div class="comparison"><div>Previous month<b>${money(x.previous)}</b></div><div>Latest month<b>${money(x.current)}</b></div><div>Change<b>${x.previous?((x.current-x.previous)/x.previous*100).toFixed(1)+'%':x.current?'New billing':'No billing'}</b></div></div><p>${x.current<x.previous?'Discuss reasons for decline and agree a recovery action.':x.inactive?'Ask why billing stopped and agree a reactivation step.':'Review demand and next order.'}</p><h3>Billing history</h3>${x.history.map((n,i)=>`<div class="line"><small>${esc(data.months[i])}</small><b>${money(n)}</b></div><div class="bar" style="width:${100*n/Math.max(1,...x.history)}%"></div>`).join('')}<p>${esc(x.reason)}</p>${manager?`<button onclick="showToken('${code}')">Issue demo outlet code</button><p id="tokenResult"></p>`:v?`<h3>Complete conversation</h3><form id="finish">${x.questions.map((q,i)=>`<label>${i+1}. ${esc(q)}<textarea required name="a${i}" placeholder="Record outcome or reason not applicable"></textarea></label>`).join('')}<label>Collection reported (₹)<input name="collection" type="number" min="0" value="0" required></label><label>Order units<input name="units" type="number" min="0" value="0" required></label><label>Follow-up action / date<textarea name="followup" required></textarea></label><button>Complete visit</button></form>`:`<label>Plan date <input type="date" id="day" value="${today()}"></label><button class="secondary" onclick="plan('${code}')">Add to beat</button> <label>Outlet-issued demo code (optional)<input id="token" autocomplete="off" placeholder="Enter code from outlet card"></label><button onclick="start('${code}')">Check in</button><p><small>Location is optional; unavailable or distant GPS is flagged. A matching demo code is additional evidence only; it can be shared and does not prove a conversation.</small></p>`}`;if(!$('modal').open)$('modal').showModal();if(v&&!manager)$('finish').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target);if(await post({action:'finish',outlet:code,id:v.id,answers:Array.from({length:5},(_,i)=>f.get('a'+i)),collection:f.get('collection'),units:f.get('units'),followup:f.get('followup')}))$('modal').close()}}
-async function plan(code){if(await post({action:'plan',outlet:code,day:$('day').value})){alert('Added to beat');$('modal').close()}}
-function renderToday(){const day=today(), plans=data.plans.filter(p=>p.day===day), completed=new Set(data.visits.filter(v=>v.end&&new Date(v.end).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'})===day).map(v=>v.outlet));$('content').innerHTML=`<h3>Today's beat · ${day}</h3><div class="comparison"><div>Planned<b>${plans.length}</b></div><div>Pending<b>${plans.filter(p=>!completed.has(p.outlet)).length}</b></div><div>Completed planned<b>${plans.filter(p=>completed.has(p.outlet)).length}</b></div></div>`+data.visits.filter(v=>!v.end).map(v=>`<div class="card line"><b>Open visit · ${esc(v.outlet)}</b><button onclick="detail('${v.outlet}')">Resume</button></div>`).join('')+(plans.map(p=>`<div class="card line"><span>${esc(data.outlets.find(o=>o.code===p.outlet)?.name||p.outlet)} · ${completed.has(p.outlet)?'Completed':'Pending'}</span><button onclick="detail('${p.outlet}')">Open outlet</button></div>`).join('')||`<div class="card">No visits planned today. <button onclick="tab='outlets';render()">Browse priorities</button></div>`)}
-async function showToken(code){const r=await fetch('/api/token?bdm=manager&outlet='+encodeURIComponent(code));const j=await r.json();$('tokenResult').textContent=j.token?'Demo outlet card: '+code+' / '+j.token+' — provide separately to outlet owner.':j.error}
-function start(code){const token=$('token').value;let send=async p=>{if(await post({action:'start',outlet:code,lat:p?.coords.latitude,lon:p?.coords.longitude,accuracy:p?.coords.accuracy,token}))detail(code)};if(navigator.geolocation)navigator.geolocation.getCurrentPosition(send,()=>send(null),{timeout:7000});else send(null)}load();</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FieldSync | Retail Operations</title>
+
+<style>
+:root {
+  --primary:#635bdb;
+  --primary-dark:#5149c6;
+  --navy:#101828;
+  --navy-light:#1c2940;
+  --bg:#f5f6fa;
+  --white:#fff;
+  --text:#20283a;
+  --muted:#8490a3;
+  --border:#e9ecf2;
+  --green:#16a77a;
+  --orange:#ed9d42;
+  --red:#e35d6a;
+  --shadow:0 5px 24px rgba(24,35,60,.05);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font:14px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* LOGIN */
+
+#loginScreen{
+  min-height:100vh;position:fixed;inset:0;z-index:100;
+  display:grid;grid-template-columns:1fr 1fr;
+  background:white;overflow-y:auto;
+}
+.login-left{
+  background:linear-gradient(145deg,#101a34,#263b70 65%,#5148b9);
+  color:white;padding:55px 9%;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.login-brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:800}
+.login-brand-icon{
+  height:43px;width:43px;border-radius:12px;background:#635bdb;
+  display:grid;place-items:center;font-size:23px;
+}
+.login-message{max-width:510px}
+.login-tag{font-size:11px;letter-spacing:2px;color:#c2bdff;font-weight:800}
+.login-message h1{
+  font-size:clamp(32px,4vw,49px);line-height:1.2;
+  letter-spacing:-1.5px;margin:24px 0;
+}
+.login-message h1 span{color:#aaa3ff}
+.login-message p{color:#c1cbe0;line-height:1.8;max-width:430px}
+.login-features{display:grid;gap:17px;margin-top:35px;color:#e3e8f5}
+.login-footer{color:#aab6d0;font-size:11px}
+.login-right{
+  display:grid;place-items:center;padding:35px;background:#f7f8fc;
+}
+.login-card{width:100%;max-width:410px}
+.login-symbol{
+  height:54px;width:54px;border-radius:15px;background:var(--primary);
+  color:white;display:grid;place-items:center;font-size:25px;
+  font-weight:900;margin-bottom:28px;
+}
+.login-card h2{font-size:29px;margin:0 0 8px}
+.login-card>p{color:var(--muted);margin-bottom:30px}
+.login-label{
+  display:block;font-size:12px;font-weight:750;
+  margin:18px 0 8px;color:#354052;
+}
+.login-input{
+  width:100%;padding:13px 14px;border:1px solid #e0e4ed;
+  border-radius:9px;background:white;outline:none;color:var(--text);
+}
+.login-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px #635bdb16}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:65px}
+.password-wrap button{
+  position:absolute;right:10px;top:10px;
+  border:0;background:transparent;color:var(--primary);font-weight:700;
+}
+.remember-row{
+  display:flex;justify-content:space-between;margin:19px 0;
+  font-size:11px;color:#788397;
+}
+.login-submit{
+  width:100%;padding:14px;border:0;border-radius:9px;
+  background:var(--primary);color:white;font-weight:750;margin-top:8px;
+}
+.login-submit:hover{background:var(--primary-dark)}
+.demo-note{
+  margin-top:20px;padding:12px;background:#eeedff;
+  color:var(--primary);border-radius:8px;font-size:11px;text-align:center;
+}
+.login-error{color:var(--red);font-size:12px}
+
+/* APP LAYOUT */
+
+.app{min-height:100vh;display:flex}
+.sidebar{
+  width:250px;background:var(--navy);color:white;padding:25px 17px;
+  position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:10;
+}
+.brand{display:flex;align-items:center;gap:12px;padding:0 10px 35px}
+.brand-icon{
+  width:40px;height:40px;border-radius:12px;display:grid;
+  place-items:center;background:var(--primary);font-weight:900;font-size:22px;
+}
+.brand h2{font-size:19px;margin:0}
+.brand small{color:#9ba8ba;font-size:11px}
+.nav-label{
+  font-size:10px;letter-spacing:1.5px;color:#718096;
+  padding:10px 13px;text-transform:uppercase;font-weight:700;
+}
+.nav-btn{
+  border:0;background:transparent;color:#aab5c5;width:100%;
+  padding:13px 14px;text-align:left;border-radius:9px;
+  margin:3px 0;display:flex;gap:13px;align-items:center;font-weight:550;
+}
+.nav-btn:hover,.nav-btn.active{background:#29354b;color:white}
+.nav-btn.active{box-shadow:inset 3px 0 var(--primary)}
+.nav-icon{width:20px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #2d394b;padding:18px 8px 0}
+.profile{display:flex;align-items:center;gap:10px}
+.avatar{
+  width:36px;height:36px;border-radius:50%;display:grid;
+  place-items:center;background:#344363;font-weight:700;
+}
+.profile small{color:#9ba8ba;display:block;font-size:11px}
+.profile b{font-size:12px}
+.main{margin-left:250px;width:calc(100% - 250px);min-width:0}
+.topbar{
+  min-height:76px;background:white;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 34px;position:sticky;top:0;z-index:5;gap:15px;
+}
+.top-title h3{margin:0;font-size:17px}
+.top-title small{color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:12px}
+.role-select,.filter{
+  padding:10px 13px;border:1px solid var(--border);
+  border-radius:9px;background:white;color:var(--text);
+  max-width:260px;
+}
+.content{padding:30px 34px;max-width:1500px;margin:auto}
+.welcome{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:20px;margin-bottom:25px;flex-wrap:wrap;
+}
+.welcome h1{font-size:27px;letter-spacing:-1px;margin:0 0 5px}
+.welcome p{color:var(--muted);margin:0}
+.date-pill{
+  background:white;border:1px solid var(--border);
+  padding:11px 15px;border-radius:10px;color:#667085;
+}
+.metrics{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:17px;margin-bottom:23px;
+}
+.metric{
+  background:white;border:1px solid var(--border);padding:21px;
+  border-radius:13px;box-shadow:var(--shadow);min-width:0;
+}
+.metric-top{display:flex;justify-content:space-between;align-items:center}
+.metric-icon{
+  width:37px;height:37px;display:grid;place-items:center;
+  border-radius:10px;background:#eeedff;color:var(--primary);font-size:18px;
+}
+.metric small{color:var(--muted);font-weight:600}
+.metric-value{font-size:clamp(21px,2.5vw,29px);font-weight:750;letter-spacing:-1px;margin:13px 0 5px;overflow-wrap:anywhere}
+.metric-note{font-size:11px;color:var(--muted)}
+.panel{
+  background:white;border:1px solid var(--border);border-radius:13px;
+  padding:21px;box-shadow:var(--shadow);margin-bottom:19px;min-width:0;
+}
+.panel-head{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;margin-bottom:18px;
+}
+.panel-head h3{font-size:16px;margin:0}
+.panel-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.grid-two{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{
+  border:1px solid var(--border);background:white;color:#687386;
+  padding:10px 16px;border-radius:8px;font-weight:600;
+}
+.tab.active{background:var(--primary);border-color:var(--primary);color:white}
+button.primary{
+  border:0;background:var(--primary);color:white;
+  border-radius:8px;padding:11px 16px;font-weight:650;
+}
+button.primary:hover{background:var(--primary-dark)}
+button.light{
+  border:1px solid var(--border);background:white;
+  color:var(--text);border-radius:8px;padding:10px 14px;font-weight:600;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.search-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+.search{
+  flex:1;min-width:180px;padding:12px 14px;
+  border:1px solid var(--border);border-radius:9px;background:#fafbfc;
+}
+.outlet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.outlet{
+  border:1px solid var(--border);border-radius:12px;padding:17px;
+  transition:.2s;min-width:0;
+}
+.outlet:hover{border-color:#b9b5fa;box-shadow:var(--shadow);transform:translateY(-2px)}
+.outlet h4{font-size:14px;margin:0;overflow-wrap:anywhere}
+.outlet p{font-size:12px;color:var(--muted);margin:8px 0;line-height:1.6}
+.outlet-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;border-top:1px solid var(--border);padding-top:12px;margin-top:12px;
+}
+.tag{
+  display:inline-block;padding:5px 9px;border-radius:20px;
+  font-size:10px;font-weight:750;background:#eeedff;color:#635bdb;
+}
+.tag.green{background:#e5f7f0;color:#16865f}
+.tag.orange{background:#fff3e5;color:#bd771f}
+.tag.red{background:#ffebed;color:#cf4e5d}
+.tag.gray{background:#eef1f5;color:#687386}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{text-align:left;color:var(--muted);font-size:11px;font-weight:700;padding:13px 12px;background:#fafbfc}
+td{padding:14px 12px;border-bottom:1px solid var(--border);font-size:12px}
+td b{font-size:12px}
+.bar-bg{height:8px;background:#eef0f5;border-radius:10px;overflow:hidden;margin-top:8px}
+.bar-fill{height:100%;background:var(--primary);border-radius:10px}
+.empty{text-align:center;color:var(--muted);padding:35px 10px}
+.comparison{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.comparison div{background:#f6f6ff;padding:15px;border-radius:10px;color:#747b90;font-size:11px}
+.comparison b{display:block;color:var(--text);font-size:19px;margin-top:7px;overflow-wrap:anywhere}
+.modal{
+  display:none;position:fixed;inset:0;background:#111827a6;
+  z-index:30;align-items:center;justify-content:center;padding:15px;
+}
+.modal.open{display:flex}
+.modal-box{
+  background:white;width:min(680px,100%);max-height:90vh;
+  overflow:auto;border-radius:16px;padding:25px;box-shadow:0 25px 80px #0003;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal-head h2{font-size:20px;margin:0}
+.close{border:0;background:#f0f1f5;border-radius:8px;padding:9px 12px;color:#526075}
+.modal-box h3{font-size:14px;margin:24px 0 12px}
+.form-label{display:block;font-weight:650;font-size:12px;margin:14px 0}
+.form-label input,.form-label textarea{
+  display:block;width:100%;margin-top:7px;padding:11px;
+  border:1px solid var(--border);border-radius:8px;
+}
+.form-label textarea{min-height:75px;resize:vertical}
+.notice{padding:12px;border-radius:9px;background:#fff6e8;color:#98631f;font-size:12px;line-height:1.6}
+.notice.green{background:#eaf8f2;color:#16865f}
+.visit-card{border:1px solid var(--border);padding:15px;border-radius:10px;margin-bottom:10px}
+.visit-card p{color:var(--muted);font-size:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.visit-question{
+  padding:16px;margin:12px 0;border:1px solid var(--border);
+  border-radius:12px;background:#fafbff;
+}
+.visit-question .question-title{
+  display:block;font-size:13px;font-weight:700;
+  line-height:1.6;margin-bottom:10px;color:var(--text);
+}
+.visit-question textarea,.visit-question input{
+  width:100%;padding:12px;border:1px solid #dfe3ec;
+  border-radius:8px;background:white;resize:vertical;
+}
+.visit-question textarea{min-height:75px}
+.visit-section-title{font-size:15px;font-weight:750;margin:25px 0 12px}
+@media(max-width:1050px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-two{grid-template-columns:1fr}
+}
+@media(max-width:750px){
+  #loginScreen{grid-template-columns:1fr}
+  .login-left{min-height:auto;padding:25px 8%}
+  .login-message{padding:35px 0}
+  .login-message h1{font-size:31px}
+  .login-features{gap:10px;margin-top:20px}
+  .login-footer{display:none}
+  .login-right{padding:35px 22px;min-height:570px}
+}
+@media(max-width:700px){
+  .sidebar{width:65px;padding:20px 7px}
+  .brand{padding:0 5px 30px}
+  .brand-text,.nav-label,.nav-text,.sidebar-bottom .profile>div:last-child{display:none}
+  .nav-btn{justify-content:center;padding:13px 5px}
+  .nav-icon{font-size:19px}
+  .main{margin-left:65px;width:calc(100% - 65px)}
+  .topbar{height:auto;min-height:68px;padding:12px 14px}
+  .top-title small{display:none}
+  .role-select{max-width:150px;font-size:11px}
+  .content{padding:20px 13px}
+  .welcome h1{font-size:22px}
+  .metrics{gap:9px}
+  .metric{padding:13px}
+  .metric-value{font-size:20px}
+  .metric-note{font-size:10px}
+  .outlet-grid{grid-template-columns:1fr}
+  .comparison{gap:6px}
+  .comparison div{padding:10px}
+  .comparison b{font-size:15px}
+  .panel{padding:14px}
+  .modal-box{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+
+<div id="loginScreen">
+  <div class="login-left">
+    <div class="login-brand">
+      <div class="login-brand-icon">F</div>
+      <span>FieldSync</span>
+    </div>
+
+    <div class="login-message">
+      <span class="login-tag">RETAIL OPERATIONS PLATFORM</span>
+      <h1>Manage your field operations.<br>
+        <span>Smarter. Faster. Better.</span>
+      </h1>
+      <p>One platform to manage outlet visits, sales performance,
+      territory planning and field team productivity.</p>
+
+      <div class="login-features">
+        <div>✓ Real-time outlet performance</div>
+        <div>✓ Smart territory management</div>
+        <div>✓ GPS-supported field visits</div>
+        <div>✓ BDM territory monitoring</div>
+      </div>
+    </div>
+
+    <small class="login-footer">© 2026 FieldSync · Retail Operations</small>
+  </div>
+
+  <div class="login-right">
+    <form class="login-card" id="loginForm">
+      <div class="login-symbol">F</div>
+      <h2>Welcome back</h2>
+      <p>Sign in to your FieldSync workspace.</p>
+
+      <label class="login-label">Select workspace</label>
+      <select id="loginRole" class="login-input">
+        <option value="manager">Management</option>
+        <option value="bdm">Business Development Manager</option>
+      </select>
+
+      <div id="bdmLoginField" class="hidden">
+        <label class="login-label">Select BDM profile</label>
+        <select id="loginBdm" class="login-input"></select>
+      </div>
+
+      <label class="login-label">Email or User ID</label>
+      <input id="loginUser" class="login-input"
+        placeholder="Enter your email or user ID" required>
+
+      <label class="login-label">Password</label>
+      <div class="password-wrap">
+        <input id="loginPassword" class="login-input"
+          type="password" placeholder="Enter your password" required>
+        <button type="button" id="togglePassword">Show</button>
+      </div>
+
+      <div class="remember-row">
+        <label><input type="checkbox" id="remember"> Remember me</label>
+        <span>Demo access</span>
+      </div>
+
+      <button class="login-submit" id="loginSubmit" type="submit">Sign in →</button>
+      <p id="loginError" class="login-error"></p>
+
+      <div class="demo-note">
+        Demo mode: Any non-empty password is accepted.
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MAIN APPLICATION -->
+
+<div class="app">
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon">F</div>
+    <div class="brand-text">
+      <h2>FieldSync</h2>
+      <small>RETAIL OPERATIONS</small>
+    </div>
+  </div>
+
+  <div class="nav-label">Workspace</div>
+  <div id="sidebarNav"></div>
+
+  <div class="sidebar-bottom">
+    <div class="profile">
+      <div class="avatar">FS</div>
+      <div>
+        <b id="profileName">FieldSync Team</b>
+        <small id="profileRole">Operations workspace</small>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<section class="main">
+<header class="topbar">
+  <div class="top-title">
+    <h3 id="pageTitle">Dashboard</h3>
+    <small>Retail field operations platform</small>
+  </div>
+
+  <div class="top-actions">
+    <span class="status-dot"></span>
+    <select class="role-select" id="role">
+      <option value="manager">Management overview</option>
+    </select>
+    <button class="light" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<main class="content">
+
+  <div class="welcome">
+    <div>
+      <h1 id="welcomeTitle">Welcome to FieldSync 👋</h1>
+      <p id="welcomeSub">Here is your retail operations overview.</p>
+    </div>
+    <div class="date-pill" id="dateLabel"></div>
+  </div>
+
+  <div id="metrics" class="metrics"></div>
+  <div id="tabs" class="tabs"></div>
+  <div id="content"></div>
+
+</main>
+</section>
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+  <div class="modal-box" id="modalContent"></div>
+</div>
+
+<script>
+let data=null;
+let tab='outlets';
+let profilesLoaded=false;
+let currentUsername='';
+
+const $=id=>document.getElementById(id);
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+
+function today(){
+  const d=new Date();
+  const parts=new Intl.DateTimeFormat('en-CA',{
+    timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'
+  }).formatToParts(d);
+  const obj=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+  return `${obj.year}-${obj.month}-${obj.day}`;
+}
+
+function manager(){
+  return $('role').value==='manager';
+}
+
+async function loadProfiles(){
+  const response=await fetch('/api?bdm=manager');
+  if(!response.ok)throw new Error('Could not load profiles');
+
+  const info=await response.json();
+
+  $('loginBdm').innerHTML=info.bdms.map(b=>
+    `<option value="${esc(b.code)}">${esc(b.name)} - ${esc(b.territory)}</option>`
+  ).join('');
+
+  $('role').innerHTML=
+    '<option value="manager">Management overview</option>'+
+    info.bdms.map(b=>
+      `<option value="${esc(b.code)}">${esc(b.name)} · ${esc(b.territory)}</option>`
+    ).join('');
+
+  profilesLoaded=true;
+}
+
+function setupLogin(){
+  $('loginRole').onchange=()=>{
+    $('bdmLoginField').classList.toggle(
+      'hidden',$('loginRole').value!=='bdm'
+    );
+  };
+
+  $('togglePassword').onclick=()=>{
+    const p=$('loginPassword');
+    p.type=p.type==='password'?'text':'password';
+    $('togglePassword').textContent=
+      p.type==='password'?'Show':'Hide';
+  };
+
+  $('loginForm').onsubmit=async e=>{
+    e.preventDefault();
+
+    const username=$('loginUser').value.trim();
+    const password=$('loginPassword').value;
+
+    if(!username||!password){
+      $('loginError').textContent='Enter your user ID and password.';
+      return;
+    }
+
+    const selected=$('loginRole').value==='manager'
+      ?'manager':$('loginBdm').value;
+
+    if(!selected){
+      $('loginError').textContent='Select a BDM profile.';
+      return;
+    }
+
+    $('loginSubmit').disabled=true;
+    $('loginSubmit').textContent='Signing in...';
+    $('loginError').textContent='';
+
+    try{
+      if(!profilesLoaded)await loadProfiles();
+
+      $('role').value=selected;
+      currentUsername=username;
+
+      const response=await fetch('/api?bdm='+encodeURIComponent(selected));
+      if(!response.ok)throw new Error('Workspace unavailable');
+
+      data=await response.json();
+
+      $('profileName').textContent=username;
+      $('profileRole').textContent=
+        selected==='manager'?'Management':'BDM Workspace';
+
+      $('loginScreen').style.display='none';
+      render();
+    }catch(error){
+      $('loginError').textContent='Unable to open workspace. Please retry.';
+    }finally{
+      $('loginSubmit').disabled=false;
+      $('loginSubmit').textContent='Sign in →';
+    }
+  };
+}
+
+function logout(){
+  $('loginPassword').value='';
+  $('loginUser').value='';
+  $('loginError').textContent='';
+  $('loginScreen').style.display='grid';
+}
+
+function currentDate(){
+  $('dateLabel').textContent=new Date().toLocaleDateString('en-IN',{
+    weekday:'short',day:'numeric',month:'short',year:'numeric'
+  });
+}
+
+async function load(){
+  try{
+    const response=await fetch(
+      '/api?bdm='+encodeURIComponent($('role').value)
+    );
+    if(!response.ok)throw new Error('Unable to load data');
+    data=await response.json();
+    currentDate();
+    render();
+  }catch(e){
+    $('content').innerHTML=
+      '<div class="panel empty">Unable to load FieldSync data.</div>';
+  }
+}
+
+function navItems(){
+  return manager()
+    ?[
+      ['outlets','▦','Outlet management'],
+      ['visits','◷','Visit records'],
+      ['coverage','⌖','Territory coverage']
+    ]
+    :[
+      ['today','◷',"Today's beat"],
+      ['outlets','▦','My outlets'],
+      ['plan','▤','Beat planner'],
+      ['visits','✓','Visit records']
+    ];
+}
+
+function render(){
+  if(!data)return;
+
+  const isManager=manager();
+  const outlets=data.outlets;
+  const visits=data.visits;
+  const total=outlets.length;
+  const inactive=outlets.filter(x=>x.inactive).length;
+  const billing=outlets.reduce((a,x)=>a+x.current,0);
+  const completed=visits.filter(x=>x.end).length;
+
+  $('welcomeTitle').textContent=
+    isManager?'Welcome to FieldSync 👋':'Welcome back, BDM 👋';
+
+  $('welcomeSub').textContent=isManager
+    ?'Monitor retail performance and field activity.'
+    :'Manage your territory, outlets and daily visits.';
+
+  const metrics=isManager
+    ?[
+      ['Total outlets',total,'▦','Registered outlets'],
+      ['No recent billing',inactive,'!','No billing in last two months'],
+      ['Latest billing',money(billing),'₹','Latest monthly billing'],
+      ['Completed visits',completed,'✓','New recorded visits']
+    ]
+    :[
+      ['Assigned outlets',total,'▦','Your territory'],
+      ['Priority outlets',outlets.filter(x=>x.score>=50).length,'!','Need attention'],
+      ['Latest billing',money(billing),'₹','Territory billing'],
+      ['Completed visits',completed,'✓','Recorded visits']
+    ];
+
+  $('metrics').innerHTML=metrics.map(([name,value,icon,note])=>`
+    <div class="metric">
+      <div class="metric-top">
+        <small>${name}</small>
+        <div class="metric-icon">${icon}</div>
+      </div>
+      <div class="metric-value">${value}</div>
+      <div class="metric-note">${note}</div>
+    </div>
+  `).join('');
+
+  const items=navItems();
+  if(!items.some(x=>x[0]===tab))tab=items[0][0];
+
+  $('sidebarNav').innerHTML=items.map(([id,icon,name])=>`
+    <button class="nav-btn ${tab===id?'active':''}" onclick="setTab('${id}')">
+      <span class="nav-icon">${icon}</span>
+      <span class="nav-text">${name}</span>
+    </button>
+  `).join('');
+
+  $('tabs').innerHTML=items.map(([id,icon,name])=>`
+    <button class="tab ${tab===id?'active':''}" onclick="setTab('${id}')">
+      ${name}
+    </button>
+  `).join('');
+
+  $('pageTitle').textContent=items.find(x=>x[0]===tab)?.[2]||'Dashboard';
+
+  if(tab==='outlets')renderOutlets();
+  if(tab==='today')renderToday();
+  if(tab==='plan')renderPlan();
+  if(tab==='visits')renderVisits();
+  if(tab==='coverage')renderCoverage();
+}
+
+function setTab(t){
+  tab=t;
+  render();
+}
+
+/* OUTLETS */
+
+function renderOutlets(){
+  $('content').innerHTML=`
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Outlet directory</h3>
+          <p>Search and review outlet performance across your territory.</p>
+        </div>
+        <span class="tag">${data.outlets.length} OUTLETS</span>
+      </div>
+
+      <div class="search-row">
+        <input class="search" id="search"
+          placeholder="Search outlet name, code or town..."
+          oninput="filterOutlets()">
+        <select class="filter" id="priorityFilter" onchange="filterOutlets()">
+          <option value="all">All priorities</option>
+          <option value="high">High priority</option>
+          <option value="normal">Normal priority</option>
+        </select>
+      </div>
+
+      <div class="outlet-grid" id="outletGrid"></div>
+    </section>
+  `;
+  filterOutlets();
+}
+
+function filterOutlets(){
+  const q=($('search')?.value||'').toLowerCase();
+  const filter=$('priorityFilter')?.value||'all';
+
+  const list=data.outlets.filter(x=>{
+    const match=[x.name,x.code,x.town,x.type].join(' ').toLowerCase().includes(q);
+    const priority=filter==='all'||
+      (filter==='high'?x.score>=50:x.score<50);
+    return match&&priority;
+  });
+
+  $('outletGrid').innerHTML=list.length?list.map(x=>`
+    <article class="outlet">
+      <div class="panel-head">
+        <div>
+          <h4>${esc(x.name)}</h4>
+          <p>${esc(x.code)} · ${esc(x.town)}</p>
+        </div>
+        <span class="tag ${x.score>=65?'red':x.score>=40?'orange':'green'}">
+          Priority ${x.score}
+        </span>
+      </div>
+
+      <p>${esc(x.type)} · Owner: ${esc(x.owner||'Not specified')}</p>
+      <p>${esc(x.reason)}</p>
+
+      <div class="outlet-bottom">
+        <div>
+          <small>Latest billing</small><br>
+          <b>${money(x.current)}</b>
+        </div>
+        <button class="primary" onclick="detail('${esc(x.code)}')">
+          View details →
+        </button>
+      </div>
+    </article>
+  `).join(''):'<div class="empty">No matching outlets found.</div>';
+}
+
+/* DAILY BEAT */
+
+function renderToday(){
+  const day=today();
+  const plans=data.plans.filter(p=>p.day===day);
+
+  const completed=new Set(data.visits.filter(v=>{
+    if(!v.end)return false;
+    return new Date(v.end).toLocaleDateString('en-CA',{
+      timeZone:'Asia/Kolkata'
+    })===day;
+  }).map(v=>v.outlet));
+
+  const pending=plans.filter(p=>!completed.has(p.outlet)).length;
+
+  $('content').innerHTML=`
+    <section class="panel">
+      <div class="panel-head">
+        <div><h3>Today's beat</h3><p>Your planned outlet visits and field progress.</p></div>
+        <span class="tag">${day}</span>
+      </div>
+
+      <div class="comparison">
+        <div>PLANNED<b>${plans.length}</b></div>
+        <div>PENDING<b>${pending}</b></div>
+        <div>COMPLETED<b>${plans.length-pending}</b></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div><h3>Visit schedule</h3><p>Open an outlet to check in or continue a visit.</p></div>
+        <button class="primary" onclick="setTab('outlets')">+ Add outlet</button>
+      </div>
+
+      ${data.visits.filter(v=>!v.end&&v.bdm===$('role').value).map(v=>`
+        <div class="visit-card">
+          <b>Open visit · ${esc(v.outlet)}</b>
+          <p>Complete your conversation checklist.</p>
+          <button class="primary" onclick="detail('${esc(v.outlet)}')">Resume visit</button>
+        </div>
+      `).join('')}
+
+      ${plans.length?plans.map(p=>{
+        const x=data.outlets.find(o=>o.code===p.outlet);
+        return `
+          <div class="visit-card">
+            <div class="panel-head">
+              <b>${esc(x?.name||p.outlet)}</b>
+              <span class="tag ${completed.has(p.outlet)?'green':'orange'}">
+                ${completed.has(p.outlet)?'Completed':'Pending'}
+              </span>
+            </div>
+            <p>${esc(x?.town||'')} · ${esc(p.day)}</p>
+            <button class="light" onclick="detail('${esc(p.outlet)}')">Open outlet</button>
+          </div>
+        `;
+      }).join(''):'<div class="empty">No visits planned for today.</div>'}
+    </section>
+  `;
+}
+
+/* PLANNER */
+
+function renderPlan(){
+  $('content').innerHTML=`
+    <section class="panel">
+      <div class="panel-head">
+        <div><h3>Beat planner</h3><p>Review your scheduled outlet visits.</p></div>
+      </div>
+
+      ${data.plans.length?data.plans.map(p=>{
+        const x=data.outlets.find(o=>o.code===p.outlet);
+        return `
+          <div class="visit-card">
+            <div class="panel-head">
+              <b>${esc(x?.name||p.outlet)}</b>
+              <span class="tag">${esc(p.day)}</span>
+            </div>
+            <p>${esc(x?.town||'')} · ${esc(x?.type||'')}</p>
+            <button class="light" onclick="detail('${esc(p.outlet)}')">View outlet</button>
+          </div>
+        `;
+      }).join(''):'<div class="empty">Your beat plan is empty. Browse outlets to add a visit.</div>'}
+    </section>
+  `;
+}
+
+/* VISIT RECORDS */
+
+function renderVisits(){
+  const visits=data.visits;
+
+  $('content').innerHTML=`
+    <section class="panel">
+      <div class="panel-head">
+        <div><h3>Visit activity</h3><p>Recorded field visits and conversation outcomes.</p></div>
+        <span class="tag">${visits.length} RECORDS</span>
+      </div>
+
+      ${visits.length?visits.map(v=>{
+        const x=data.outlets.find(o=>o.code===v.outlet);
+        let answers=[];
+        try{answers=JSON.parse(v.answers||'[]')}catch(e){}
+
+        return `
+          <div class="visit-card">
+            <div class="panel-head">
+              <b>${esc(x?.name||v.outlet)}</b>
+              <span class="tag ${v.end?'green':'orange'}">
+                ${v.end?'Completed':'In progress'}
+              </span>
+            </div>
+
+            <p>${esc(v.bdm)} · ${esc(v.start)}</p>
+
+            <div class="notice">
+              ${esc(v.evidence||'Evidence not available')}
+              ${v.distance==null?'':' · '+Math.round(v.distance)+' m'}
+            </div>
+
+            ${v.end?`
+              <p>Collection: <b>${money(v.collection)}</b> · Order units: <b>${v.units}</b></p>
+              <p>${esc(v.followup)}</p>
+              <details>
+                <summary>Conversation notes</summary>
+                ${answers.map(a=>`<p>${esc(a)}</p>`).join('')}
+              </details>
+            `:!manager()?`
+              <div class="actions">
+                <button class="primary" onclick="detail('${esc(v.outlet)}')">Continue visit</button>
+              </div>
+            `:''}
+          </div>
+        `;
+      }).join(''):'<div class="empty">No new visit records available.</div>'}
+    </section>
+  `;
+}
+
+/* TERRITORY */
+
+function renderCoverage(){
+  $('content').innerHTML=`
+    <section class="panel">
+      <div class="panel-head">
+        <div><h3>Territory coverage</h3><p>Outlet allocation and field activity by BDM.</p></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>BDM TERRITORY</th>
+              <th>OUTLETS</th>
+              <th>NO RECENT BILLING</th>
+              <th>COMPLETED VISITS</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${data.bdms.map(b=>{
+              const a=data.outlets.filter(x=>x.territory===b.normalized);
+              return `
+                <tr>
+                  <td><b>${esc(b.name)}</b><br><small>${esc(b.territory)}</small></td>
+                  <td>${a.length}</td>
+                  <td>${a.filter(x=>x.inactive).length}</td>
+                  <td>${data.visits.filter(v=>v.bdm===b.code&&v.end).length}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+/* OUTLET DETAILS AND VISIT FORM */
+
+function detail(code){
+  const x=data.outlets.find(y=>y.code===code);
+  if(!x)return;
+
+  const v=data.visits.find(y=>
+    y.outlet===code&&!y.end&&y.bdm===$('role').value
+  );
+
+  const isManager=manager();
+
+  const change=x.previous
+    ?((x.current-x.previous)/x.previous*100).toFixed(1)+'%'
+    :(x.current?'New billing':'No billing');
+
+  $('modalContent').innerHTML=`
+    <div class="modal-head">
+      <h2>${esc(x.name)}</h2>
+      <button class="close" onclick="closeModal()">✕</button>
+    </div>
+
+    <p style="color:#8490a3;font-size:12px">
+      ${esc(x.code)} · ${esc(x.type)} · ${esc(x.town)}
+    </p>
+
+    <p style="font-size:12px;color:#687386">
+      Owner: ${esc(x.owner||'Unknown')} · Credit days: ${esc(x.credit||'Unknown')}
+      <br>Last recorded visit: ${esc(x.last||'None')}
+    </p>
+
+    <h3>Billing performance</h3>
+
+    <div class="comparison">
+      <div>PREVIOUS MONTH<b>${money(x.previous)}</b></div>
+      <div>LATEST MONTH<b>${money(x.current)}</b></div>
+      <div>CHANGE<b>${change}</b></div>
+    </div>
+
+    <h3>Billing history</h3>
+
+    ${x.history.map((n,i)=>`
+      <div class="panel-head">
+        <small>${esc(data.months[i])}</small>
+        <b>${money(n)}</b>
+      </div>
+      <div class="bar-bg">
+        <div class="bar-fill" style="width:${100*n/Math.max(1,...x.history)}%"></div>
+      </div>
+    `).join('')}
+
+    <p class="notice">${esc(x.reason)}</p>
+
+    ${isManager?`
+      <h3>Outlet verification code</h3>
+      <button class="primary" onclick="showToken('${esc(code)}')">Generate demo code</button>
+      <p id="tokenResult"></p>
+    `:v?`
+      <h3 class="visit-section-title">Complete visit conversation</h3>
+
+      <form id="finishForm">
+
+        ${x.questions.map((q,i)=>`
+          <div class="visit-question">
+            <label class="question-title">
+              ${i+1}. ${esc(q)}
+            </label>
+            <textarea required name="a${i}"
+              placeholder="Enter discussion details and outcome..."></textarea>
+          </div>
+        `).join('')}
+
+        <h3 class="visit-section-title">Visit outcomes</h3>
+
+        <div class="visit-question">
+          <label class="question-title">Collection reported (₹)</label>
+          <input type="number" min="0" step="0.01" name="collection" value="0" required>
+        </div>
+
+        <div class="visit-question">
+          <label class="question-title">Order units</label>
+          <input type="number" min="0" step="1" name="units" value="0" required>
+        </div>
+
+        <div class="visit-question">
+          <label class="question-title">Follow-up action / date</label>
+          <textarea name="followup" required
+            placeholder="Enter next action and follow-up date..."></textarea>
+        </div>
+
+        <button class="primary" type="submit">Complete and submit visit</button>
+      </form>
+    `:`
+      <h3>Plan your outlet visit</h3>
+
+      <label class="form-label">
+        Visit date
+        <input type="date" id="planDay" value="${today()}">
+      </label>
+
+      <button class="light" onclick="plan('${esc(code)}')">+ Add to beat plan</button>
+
+      <h3>Field check-in</h3>
+
+      <label class="form-label">
+        Outlet verification code (optional)
+        <input id="token" placeholder="Enter outlet demo code">
+      </label>
+
+      <button class="primary" onclick="start('${esc(code)}')">◎ Start GPS check-in</button>
+
+      <p class="notice">
+        GPS is supporting evidence only. An outlet code can be shared and does not prove a conversation.
+        Unavailable or distant GPS is flagged for review.
+      </p>
+    `}
+  `;
+
+  $('modal').classList.add('open');
+
+  if(v&&!isManager){
+    $('finishForm').onsubmit=async e=>{
+      e.preventDefault();
+      const f=new FormData(e.target);
+      const answers=Array.from({length:5},(_,i)=>f.get('a'+i));
+
+      const collection=Number(f.get('collection'));
+      const units=Number(f.get('units'));
+
+      if(!Number.isFinite(collection)||collection<0||
+         !Number.isInteger(units)||units<0){
+        alert('Enter a valid collection and whole number of order units.');
+        return;
+      }
+
+      const ok=await post({
+        action:'finish',
+        outlet:code,
+        id:v.id,
+        answers,
+        collection,
+        units,
+        followup:f.get('followup')
+      });
+
+      if(ok)closeModal();
+    };
+  }
+}
+
+function closeModal(){
+  $('modal').classList.remove('open');
+}
+
+$('modal').addEventListener('click',e=>{
+  if(e.target===$('modal'))closeModal();
+});
+
+/* API ACTIONS */
+
+async function post(payload){
+  try{
+    const response=await fetch('/api',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({...payload,bdm:$('role').value})
+    });
+
+    const result=await response.json();
+
+    if(!response.ok){
+      alert(result.error||'Operation failed');
+      return false;
+    }
+
+    await load();
+    return true;
+  }catch(e){
+    alert('Unable to connect to the server.');
+    return false;
+  }
+}
+
+async function plan(code){
+  const day=$('planDay').value;
+  if(!day){alert('Select a visit date');return}
+
+  if(await post({action:'plan',outlet:code,day})){
+    alert('Outlet added to beat plan');
+    closeModal();
+  }
+}
+
+function start(code){
+  const token=$('token')?.value||'';
+
+  const send=async p=>{
+    const ok=await post({
+      action:'start',
+      outlet:code,
+      lat:p?.coords.latitude,
+      lon:p?.coords.longitude,
+      accuracy:p?.coords.accuracy,
+      token
+    });
+
+    if(ok)detail(code);
+  };
+
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      send,
+      ()=>send(null),
+      {enableHighAccuracy:true,timeout:8000,maximumAge:0}
+    );
+  }else{
+    send(null);
+  }
+}
+
+async function showToken(code){
+  try{
+    const result=await fetch(
+      '/api/token?bdm=manager&outlet='+encodeURIComponent(code)
+    );
+    const j=await result.json();
+
+    $('tokenResult').textContent=j.token
+      ?'Demo outlet code: '+j.token
+      :'Error: '+j.error;
+  }catch(e){
+    $('tokenResult').textContent='Unable to retrieve code.';
+  }
+}
+
+/* START APPLICATION */
+
+async function init(){
+  setupLogin();
+
+  try{
+    await loadProfiles();
+  }catch(e){
+    $('loginError').textContent=
+      'Unable to load BDM profiles. Check that the server is running.';
+  }
+}
+
+init();
+
+</script>
+</body>
+</html>
